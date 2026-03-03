@@ -1,0 +1,20 @@
+<div class="videogames">
+  <h2>Videogames</h2>
+  <ul>
+    @for (videogame of videogames; track videogame.name) {
+      <li>
+        <h3>{{videogame.name}}</h3>
+        <p>Platform: {{videogame.platform}}</p>
+        <p>Release Date: {{videogame.releaseDate}}</p>
+      </li>
+    } @empty {
+        <li>No videogames found.</li>
+    }
+  </ul>
+
+  <h4>Add a new videogame</h4>
+    <input type="text" placeholder="Name" [(ngModel)]="newVideogame.name" />
+    <input type="text" placeholder="Platform" [(ngModel)]="newVideogame.platform" />
+    <input type="text" placeholder="Release Date" [(ngModel)]="newVideogame.releaseDate" />
+    <button (click)="addVideogame()">Add Videogame</button>
+</div>
